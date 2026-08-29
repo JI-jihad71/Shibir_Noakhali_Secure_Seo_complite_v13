@@ -47,24 +47,28 @@ class SecurityLog extends Model
         ?string $ip = null,
         ?string $url = null,
         ?string $method = null
-    ): self {
-        $ip = $ip ?? request()->ip() ?? '127.0.0.1';
-        $url = $url ?? request()->fullUrl();
-        $method = $method ?? request()->method();
-        $userAgent = request()->userAgent();
-        $userId = auth()->id();
+    ): ?self {
+        try {
+            $ip = $ip ?? request()->ip() ?? '127.0.0.1';
+            $url = $url ?? request()->fullUrl();
+            $method = $method ?? request()->method();
+            $userAgent = request()->userAgent();
+            $userId = auth()->id();
 
-        return static::create([
-            'ip_address'   => $ip,
-            'user_id'      => $userId,
-            'event_type'   => $eventType,
-            'url'          => mb_substr($url, 0, 1000),
-            'method'       => mb_substr($method, 0, 10),
-            'user_agent'   => mb_substr((string) $userAgent, 0, 500),
-            'payload'      => $payload ? mb_substr($payload, 0, 2000) : null,
-            'threat_level' => $threatLevel,
-            'action_taken' => $actionTaken,
-            'created_at'   => now(),
-        ]);
+            return static::create([
+                'ip_address'   => $ip,
+                'user_id'      => $userId,
+                'event_type'   => $eventType,
+                'url'          => mb_substr($url, 0, 1000),
+                'method'       => mb_substr($method, 0, 10),
+                'user_agent'   => mb_substr((string) $userAgent, 0, 500),
+                'payload'      => $payload ? mb_substr($payload, 0, 2000) : null,
+                'threat_level' => $threatLevel,
+                'action_taken' => $actionTaken,
+                'created_at'   => now(),
+            ]);
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 }

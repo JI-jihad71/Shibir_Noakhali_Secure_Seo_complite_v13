@@ -76,23 +76,29 @@ class FirewallService
      */
     public function inspect(Request $request): ?Response
     {
-        $ip = $request->ip() ?? '127.0.0.1';
-
-        // 1. Check if IP is whitelisted
-        if (SecurityWhitelistedIp::isWhitelisted($ip)) {
+        // Never block installation routes, storage serving, or health check
+        if ($request->is('install*') || $request->is('storage*') || $request->is('up')) {
             return null;
         }
 
-        // 2. Check if IP is already actively blocked
-        if (SecurityBlockedIp::isBlocked($ip)) {
-            SecurityLog::logEvent('blocked_visit', 'high', 'blocked', 'Blocked IP attempted to access', $ip);
-            return $this->renderBlockedResponse($ip, SecurityBlockedIp::getBlockRecord($ip));
-        }
+        try {
+            $ip = $request->ip() ?? '127.0.0.1';
 
-        // If WAF is globally disabled in settings, allow request
-        if (!SecuritySetting::isWafEnabled()) {
-            return null;
-        }
+            // 1. Check if IP is whitelisted
+            if (SecurityWhitelistedIp::isWhitelisted($ip)) {
+                return null;
+            }
+
+            // 2. Check if IP is already actively blocked
+            if (SecurityBlockedIp::isBlocked($ip)) {
+                SecurityLog::logEvent('blocked_visit', 'high', 'blocked', 'Blocked IP attempted to access', $ip);
+                return $this->renderBlockedResponse($ip, SecurityBlockedIp::getBlockRecord($ip));
+            }
+
+            // If WAF is globally disabled in settings, allow request
+            if (!SecuritySetting::isWafEnabled()) {
+                return null;
+            }
 
         $path = ltrim($request->path(), '/');
         $rawUri = $request->getRequestUri();
@@ -172,7 +178,11 @@ class FirewallService
             }
         }
 
-        return null;
+            return null;
+        } catch (\Throwable $e) {
+            // Failsafe: on clean installation / DB connection issues, never block execution
+            return null;
+        }
     }
 
     /**
@@ -185,26 +195,30 @@ class FirewallService
         string $threatLevel = 'medium',
         ?string $payload = null
     ): bool {
-        if (SecurityWhitelistedIp::isWhitelisted($ip)) {
+        try {
+            if (SecurityWhitelistedIp::isWhitelisted($ip)) {
+                return false;
+            }
+
+            $decayMinutes = (int) SecuritySetting::get('probing_decay_minutes', 60);
+            $maxAttempts = (int) SecuritySetting::get('max_probing_attempts', 10);
+
+            $cacheKey = "probing_attempts_{$ip}";
+            $currentAttempts = (int) Cache::get($cacheKey, 0) + 1;
+            Cache::put($cacheKey, $currentAttempts, $decayMinutes * 60);
+
+            // If threshold reached, block IP
+            if ($currentAttempts >= $maxAttempts) {
+                $fullReason = "{$reason} (সীমা অতিক্রম: {$currentAttempts}/{$maxAttempts} বার অননুমোদিত চেষ্টা)";
+                SecurityBlockedIp::blockIp($ip, $fullReason, $threatLevel, 'system');
+                Cache::forget($cacheKey);
+                return true;
+            }
+
+            return false;
+        } catch (\Throwable $e) {
             return false;
         }
-
-        $decayMinutes = (int) SecuritySetting::get('probing_decay_minutes', 60);
-        $maxAttempts = (int) SecuritySetting::get('max_probing_attempts', 10);
-
-        $cacheKey = "probing_attempts_{$ip}";
-        $currentAttempts = (int) Cache::get($cacheKey, 0) + 1;
-        Cache::put($cacheKey, $currentAttempts, $decayMinutes * 60);
-
-        // If threshold reached, block IP
-        if ($currentAttempts >= $maxAttempts) {
-            $fullReason = "{$reason} (সীমা অতিক্রম: {$currentAttempts}/{$maxAttempts} বার অননুমোদিত চেষ্টা)";
-            SecurityBlockedIp::blockIp($ip, $fullReason, $threatLevel, 'system');
-            Cache::forget($cacheKey);
-            return true;
-        }
-
-        return false;
     }
 
     /**

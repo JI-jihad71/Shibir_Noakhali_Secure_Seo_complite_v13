@@ -5,17 +5,19 @@
 
     RewriteEngine On
 
-    # Prevent direct access to sensitive files (.env, .git, config/lock files, SQL dumps)
-    RewriteRule ^\.(env|git) - [F,L,NC]
-    RewriteCond %{REQUEST_URI} !sitemap\.xml$ [NC]
-    RewriteRule \.(sql|lock|log|md|json|yml|yaml|xml)$ - [F,L,NC]
-
     # Directly serve public static assets
     RewriteRule ^build/(.*)$ public/build/$1 [L]
     RewriteRule ^storage/(.*)$ public/storage/$1 [L]
     RewriteRule ^images/(.*)$ public/images/$1 [L]
     RewriteRule ^favicon\.ico$ public/favicon.ico [L]
     RewriteRule ^robots\.txt$ public/robots.txt [L]
+
+    # Prevent direct access to sensitive files (.env, .git, config/lock files, SQL dumps)
+    RewriteRule ^\.(env|git) - [F,L,NC]
+    RewriteRule ^(composer|package|package-lock|auth|tsconfig|phpunit)\.(json|lock)$ - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !sitemap\.xml$ [NC]
+    RewriteCond %{REQUEST_URI} !manifest\.json$ [NC]
+    RewriteRule \.(sql|lock|log|md|yml|yaml)$ - [F,L,NC]
 
     # Prevent Apache directory collision with Laravel source directories (e.g. /lang/bn/, /lang/en/)
     RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|storage|tests|vendor)(/.*)?$ index.php [L]

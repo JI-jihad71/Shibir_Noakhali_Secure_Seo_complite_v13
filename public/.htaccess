@@ -7,7 +7,10 @@
 
     # Prevent direct access to sensitive files
     RewriteRule ^\.(env|git) - [F,L,NC]
-    RewriteRule \.(sql|lock|log|md|json|yml|yaml)$ - [F,L,NC]
+    RewriteRule ^(composer|package|package-lock|auth|tsconfig|phpunit)\.(json|lock)$ - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !sitemap\.xml$ [NC]
+    RewriteCond %{REQUEST_URI} !manifest\.json$ [NC]
+    RewriteRule \.(sql|lock|log|md|yml|yaml)$ - [F,L,NC]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

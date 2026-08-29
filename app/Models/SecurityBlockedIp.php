@@ -36,22 +36,26 @@ class SecurityBlockedIp extends Model
     {
         $cacheKey = "ip_blocked_{$ip}";
 
-        return Cache::remember($cacheKey, 60, function () use ($ip) {
-            $record = static::where('ip_address', $ip)
-                ->where('is_active', true)
-                ->first();
+        return (bool) Cache::remember($cacheKey, 60, function () use ($ip) {
+            try {
+                $record = static::where('ip_address', $ip)
+                    ->where('is_active', true)
+                    ->first();
 
-            if (!$record) {
+                if (!$record) {
+                    return false;
+                }
+
+                // If an expiration date exists and is in the past, unblock automatically
+                if ($record->expires_at && $record->expires_at->isPast()) {
+                    $record->update(['is_active' => false]);
+                    return false;
+                }
+
+                return true;
+            } catch (\Throwable $e) {
                 return false;
             }
-
-            // If an expiration date exists and is in the past, unblock automatically
-            if ($record->expires_at && $record->expires_at->isPast()) {
-                $record->update(['is_active' => false]);
-                return false;
-            }
-
-            return true;
         });
     }
 
@@ -60,9 +64,13 @@ class SecurityBlockedIp extends Model
      */
     public static function getBlockRecord(string $ip): ?self
     {
-        return static::where('ip_address', $ip)
-            ->where('is_active', true)
-            ->first();
+        try {
+            return static::where('ip_address', $ip)
+                ->where('is_active', true)
+                ->first();
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /**
