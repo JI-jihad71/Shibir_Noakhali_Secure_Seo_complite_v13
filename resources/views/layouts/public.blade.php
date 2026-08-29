@@ -182,7 +182,7 @@
         {!! $siteSettings['seo_custom_head_scripts'] !!}
     @endif
 </head>
-<body class="font-body text-slate-800 bg-[#F8FAFC] antialiased min-h-screen flex flex-col selection:bg-[#00B3F1]/20 selection:text-[#114575] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0" x-data="{
+<body class="font-body text-slate-800 bg-[#F8FAFC] antialiased min-h-screen flex flex-col selection:bg-[#00B3F1]/20 selection:text-[#114575] pb-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:pb-0" x-data="{
     mobileMenuOpen: false,
     showBackToTop: false
 }" @scroll.window="showBackToTop = (window.pageYOffset > 300)">
@@ -353,8 +353,8 @@
         @yield('content')
     </main>
 
-    <!-- 3. Bottom Mobile App Bar (Optimized for all iPhones & Androids with safe-area inset) -->
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 sm:px-4 flex items-center justify-around text-center shadow-lg h-16 pb-[env(safe-area-inset-bottom,0px)]">
+    <!-- 3. Bottom Mobile App Bar (Optimized for all iPhones 6-17 & Pixel 4-8 with safe-area inset) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-1 xxs:px-2 xs:px-3 sm:px-4 flex items-center justify-around text-center shadow-lg" style="height: calc(3.75rem + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);">
         <a href="{{ url('/') }}" class="flex flex-col items-center justify-center py-1 px-1.5 text-[10px] sm:text-[11px] {{ request()->is('/') ? 'text-[#00B3F1] font-bold' : 'text-slate-500 hover:text-slate-800' }} transition-colors">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
             <span>মূলপাতা</span>

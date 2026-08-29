@@ -2,7 +2,7 @@
 <html lang="bn" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
     <title>ইনস্টলেশন সফলভাবে সম্পন্ন হয়েছে — বাংলাদেশ ইসলামী ছাত্রশিবির</title>
     
     <!-- Fonts & Vite Assets -->

@@ -1,6 +1,7 @@
 {
-    "installed_at": "2026-08-29 10:28:00",
-    "app_url": "http://localhost/shibir-noakhali",
-    "db_database": "shibir_noakhali_final",
+    "installed_at": "2026-08-29T16:17:55+06:00",
+    "version": "1.0.0",
+    "app_url": "http:\/\/localhost\/shibir-noakhali",
+    "admin_email": "jiaulislam840@gmail.com",
     "file_serving": "route_based"
 }

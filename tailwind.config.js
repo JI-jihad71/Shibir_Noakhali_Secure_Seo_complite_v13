@@ -11,12 +11,13 @@ export default {
 
     theme: {
         screens: {
-            'xs': '420px',
-            'sm': '640px',
-            'md': '768px',
-            'lg': '1024px',
-            'xl': '1280px',
-            '2xl': '1536px',
+            'xxs': '320px',  /* iPhone 6/SE (1st gen) — 320px wide */
+            'xs':  '375px',  /* iPhone 6/7/8/X/SE2/Pixel 4 — 375px */
+            'sm':  '640px',  /* Small tablets */
+            'md':  '768px',  /* Tablets / iPad */
+            'lg':  '1024px', /* Small desktops / iPad Pro */
+            'xl':  '1280px', /* Desktop */
+            '2xl': '1536px', /* Wide desktop */
         },
         extend: {
             colors: {
