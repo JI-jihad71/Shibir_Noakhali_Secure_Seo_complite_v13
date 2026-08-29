@@ -117,54 +117,69 @@
     @touchend.passive="handleTouchEnd($event); startAutoplay();"
 >
     {{-- Fluid responsive height container --}}
-    <div class="relative w-full h-[320px] xs:h-[360px] sm:h-[420px] md:h-[480px] lg:h-[540px] xl:h-[580px] overflow-hidden">
+    <div class="relative w-full min-h-[360px] xs:min-h-[400px] sm:min-h-[440px] md:min-h-[480px] lg:min-h-[520px] xl:min-h-[560px] overflow-hidden flex items-center">
         @foreach($sliders as $index => $slide)
         <div
             x-show="current === {{ $index }}"
-            x-transition:enter="transition-opacity duration-1000 ease-in-out"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition-opacity duration-1000 ease-in-out"
+            x-transition:enter="transition-opacity duration-700 ease-in-out"
+            x-transition:enter-start="opacity-0 scale-105"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition-opacity duration-700 ease-in-out"
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#0c3358] via-[#114575] to-[#082038]"
+            class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#0c3358] via-[#114575] to-[#082038] flex items-center"
             {{ $index === 0 ? '' : 'style=display:none' }}
         >
             @if($slide->image_path)
                 <img
                     src="{{ storage_file_url($slide->image_path) }}"
-                    alt=""
+                    alt="{{ $slide->display_title }}"
                     onerror="this.style.display='none'"
-                    class="absolute inset-0 w-full h-full object-cover"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
                     {{ $index === 0 ? 'loading=eager fetchpriority=high' : 'loading=lazy' }}
                 >
             @endif
 
-            {{-- Dark overlay gradient for high text contrast --}}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+            {{-- Rich Multi-stop Dark Overlay Gradient for high contrast and photo depth --}}
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#071d33]/95 via-[#0c3358]/85 to-black/40"></div>
 
             {{-- Slide content --}}
             @if($slide->display_title || $slide->display_subtitle || $slide->display_button_text)
-            <div class="absolute inset-0 flex items-end">
-                <div class="container-custom pb-8 xs:pb-10 sm:pb-14 md:pb-16 space-y-2.5 sm:space-y-4">
+            <div class="relative z-10 w-full py-10 xs:py-12 sm:py-16 md:py-20">
+                <div class="container-custom space-y-3 sm:space-y-4">
+                    {{-- Organization badge --}}
+                    <div class="inline-flex items-center gap-2 bg-white/15 text-sky-200 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md border border-white/20 shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-[#00B3F1] animate-pulse"></span>
+                        <span>{{ $siteSettings['org_short_name'] ?? 'বাংলাদেশ ইসলামী ছাত্রশিবির' }}</span>
+                    </div>
+
                     @if($slide->display_title)
-                        <h2 class="font-display text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl drop-shadow-md">
+                        <h1 class="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-3xl drop-shadow-lg text-pretty">
                             {{ $slide->display_title }}
-                        </h2>
+                        </h1>
                     @endif
+
                     @if($slide->display_subtitle)
-                        <p class="text-xs sm:text-sm md:text-base lg:text-lg text-white/90 max-w-2xl leading-relaxed drop-shadow line-clamp-2 sm:line-clamp-none">
+                        <p class="text-xs xs:text-sm sm:text-base md:text-lg text-slate-200/90 max-w-2xl leading-relaxed drop-shadow-md line-clamp-3 sm:line-clamp-none">
                             {{ $slide->display_subtitle }}
                         </p>
                     @endif
-                    @if($slide->display_button_text && $slide->button_link)
-                        <div class="pt-1.5 sm:pt-2">
-                            <a href="{{ $slide->button_link }}" class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#00B3F1] to-[#0284c7] hover:from-[#0096cc] hover:to-[#0369a1] text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl transition-all shadow-lg hover:shadow-xl no-underline" target="{{ str_starts_with($slide->button_link, 'http') ? '_blank' : '_self' }}">
+
+                    {{-- CTA Buttons --}}
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2 sm:pt-3">
+                        @if($slide->display_button_text && $slide->button_link)
+                            <a href="{{ $slide->button_link }}" class="inline-flex items-center gap-2 bg-gradient-to-r from-[#00B3F1] to-[#0284c7] hover:from-[#0096cc] hover:to-[#0369a1] text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl transition-all shadow-lg hover:shadow-xl no-underline" target="{{ str_starts_with($slide->button_link, 'http') ? '_blank' : '_self' }}">
                                 <span>{{ $slide->display_button_text }}</span>
-                                <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
-                        </div>
-                    @endif
+                        @endif
+                        <a href="{{ url('/membership') }}" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl backdrop-blur-md border border-white/25 transition-all no-underline shadow-sm">
+                            <span>{{ __('messages.btn_join') }}</span>
+                        </a>
+                        <a href="{{ url('/about') }}" class="inline-flex items-center gap-1.5 text-white/85 hover:text-white font-medium text-xs sm:text-sm px-3 py-2 transition-colors no-underline">
+                            <span>আমাদের পরিচিতি &rarr;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
             @endif
@@ -172,30 +187,30 @@
         @endforeach
     </div>
 
-    {{-- Prev / Next arrows (shown on tablet & desktop, clean swipe on phones to prevent text overlap) --}}
+    {{-- Prev / Next arrows --}}
     @if($sliders->count() > 1)
     <button
         @click="prev()"
-        class="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-11 h-10 sm:h-11 items-center justify-center bg-black/30 hover:bg-black/60 text-white rounded-full backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/50 shadow-md"
+        class="hidden sm:flex absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 items-center justify-center bg-black/40 hover:bg-black/70 text-white rounded-full backdrop-blur-md transition-all focus:outline-none focus:ring-2 focus:ring-white/60 shadow-lg"
         aria-label="Previous slide"
     >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        <svg class="w-5 sm:w-6 h-5 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
     </button>
     <button
         @click="next()"
-        class="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-11 h-10 sm:h-11 items-center justify-center bg-black/30 hover:bg-black/60 text-white rounded-full backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-white/50 shadow-md"
+        class="hidden sm:flex absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 items-center justify-center bg-black/40 hover:bg-black/70 text-white rounded-full backdrop-blur-md transition-all focus:outline-none focus:ring-2 focus:ring-white/60 shadow-lg"
         aria-label="Next slide"
     >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+        <svg class="w-5 sm:w-6 h-5 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
     </button>
 
     {{-- Indicator dots --}}
-    <div class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
+    <div class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full">
         @foreach($sliders as $index => $slide)
         <button
             @click="goTo({{ $index }})"
-            :class="current === {{ $index }} ? 'bg-white w-6 sm:w-7' : 'bg-white/50 w-2 sm:w-2.5'"
-            class="h-2 sm:h-2.5 rounded-full transition-all duration-300 focus:outline-none"
+            :class="current === {{ $index }} ? 'bg-[#00B3F1] w-7 sm:w-8' : 'bg-white/60 w-2.5 sm:w-3 hover:bg-white'"
+            class="h-2.5 rounded-full transition-all duration-300 focus:outline-none shadow-xs"
             aria-label="Go to slide {{ $index + 1 }}"
         ></button>
         @endforeach
