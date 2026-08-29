@@ -62,29 +62,36 @@
 
     $visionDesc = \App\Models\SiteSetting::get($isEn ? 'about_vision_desc_en' : 'about_vision_desc_bn')
         ?: ($isEn ? 'To establish a just, corruption-free, and prosperous Bangladesh where divine principles and the rule of righteous people prevail — creating a model for future generations.' : 'একটি ন্যায়বিচারভিত্তিক, দুর্নীতিমুক্ত ও সমৃদ্ধ বাংলাদেশ গড়ে তোলা, যেখানে আল্লাহর বিধান ও সৎ মানুষের শাসন প্রতিষ্ঠিত থাকবে — ভবিষ্যৎ প্রজন্মের জন্য একটি আদর্শ রাষ্ট্র গড়াই আমাদের দৃষ্টিভঙ্গি।');
-
-    $hasMission = !empty(\App\Models\SiteSetting::get('about_mission_desc_bn')) || !empty(\App\Models\SiteSetting::get('about_mission_title_bn'));
 @endphp
 
 @section('title', $pageTitle . ' — ' . ($siteSettings['org_name_bn'] ?? 'বাংলাদেশ ইসলামী ছাত্রশিবির, ছাত্রশিবির নোয়াখালী দক্ষিণ'))
 
 @section('content')
 <!-- Page Header -->
-<section class="bg-accent text-primary py-section border-b border-accent">
-    <div class="container-custom text-center space-y-sm">
-        <span class="text-caption text-accent-1 uppercase tracking-wider font-bold">{{ $headerTagline }}</span>
-        <h1 class="font-display text-display-md text-primary font-bold">{{ $pageTitle }}</h1>
-        <p class="text-body-md text-surface max-w-2xl mx-auto">{{ $pageSubtitle }}</p>
+<section class="bg-gradient-to-br from-[#0c3358] via-[#114575] to-[#082038] text-white py-14 sm:py-20 relative overflow-hidden">
+    <div class="container-custom text-center space-y-3 relative z-10">
+        <span class="inline-block bg-white/10 text-sky-200 px-3.5 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-white/15 uppercase tracking-wider">
+            {{ $headerTagline }}
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+            {{ $pageTitle }}
+        </h1>
+        <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            {{ $pageSubtitle }}
+        </p>
     </div>
 </section>
 
 <!-- Content Body -->
-<section class="bg-primary py-section">
-    <div class="container-custom max-w-4xl space-y-12">
+<section class="bg-[#F8FAFC] py-12 sm:py-16">
+    <div class="container-custom max-w-4xl space-y-10">
         <!-- Intro Card -->
-        <div class="bg-surface/30 border border-surface rounded-lg p-8 space-y-4">
-            <h2 class="font-display text-2xl font-bold text-accent">{{ $introTitle }}</h2>
-            <div class="text-body-md text-info leading-relaxed whitespace-pre-line">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-4 shadow-xs hover:shadow-md transition-all">
+            <h2 class="font-display text-2xl font-bold text-[#114575] flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-[#00B3F1] rounded-full inline-block"></span>
+                <span>{{ $introTitle }}</span>
+            </h2>
+            <div class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
                 {{ $introBody }}
             </div>
         </div>
@@ -92,34 +99,32 @@
         <!-- Mission & Vision Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Mission -->
-            <div class="bg-accent text-primary rounded-lg p-7 space-y-3 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-6 translate-x-6"></div>
+            <div class="bg-gradient-to-br from-[#114575] to-[#0c3358] text-white rounded-2xl p-7 space-y-4 shadow-md hover:shadow-lg transition-all relative overflow-hidden">
                 <div class="flex items-center gap-3 relative z-10">
-                    <div class="w-10 h-10 bg-white/15 rounded-xs flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-accent-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-6 h-6 text-[#00B3F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
                     </div>
-                    <h2 class="font-display text-xl font-bold text-primary">{{ $missionTitle }}</h2>
+                    <h3 class="font-display text-xl font-bold text-white">{{ $missionTitle }}</h3>
                 </div>
-                <div class="text-body-md text-surface/90 leading-relaxed whitespace-pre-line relative z-10">
+                <div class="text-sm text-slate-200 leading-relaxed whitespace-pre-line relative z-10">
                     {{ $missionDesc }}
                 </div>
             </div>
 
             <!-- Vision -->
-            <div class="bg-accent-1 text-primary rounded-lg p-7 space-y-3 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-6 translate-x-6"></div>
+            <div class="bg-gradient-to-br from-[#00B3F1] to-[#0284c7] text-white rounded-2xl p-7 space-y-4 shadow-md hover:shadow-lg transition-all relative overflow-hidden">
                 <div class="flex items-center gap-3 relative z-10">
-                    <div class="w-10 h-10 bg-white/20 rounded-xs flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                         </svg>
                     </div>
-                    <h2 class="font-display text-xl font-bold text-primary">{{ $visionTitle }}</h2>
+                    <h3 class="font-display text-xl font-bold text-white">{{ $visionTitle }}</h3>
                 </div>
-                <div class="text-body-md text-primary/90 leading-relaxed whitespace-pre-line relative z-10">
+                <div class="text-sm text-white/95 leading-relaxed whitespace-pre-line relative z-10">
                     {{ $visionDesc }}
                 </div>
             </div>
@@ -128,47 +133,50 @@
         <!-- 5-Point Program (৫ দফা কর্মসূচি) -->
         <div class="space-y-6">
             <div class="text-center">
-                <span class="text-caption text-accent-1 font-bold uppercase tracking-wider">{{ $programTagline }}</span>
-                <h2 class="font-display text-heading text-accent">{{ $programTitle }}</h2>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0284c7] bg-sky-100 px-3 py-1 rounded-full mb-1.5">{{ $programTagline }}</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#114575]">{{ $programTitle }}</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <x-card class="p-6 space-y-2 border-surface">
-                    <div class="w-8 h-8 bg-accent text-primary rounded-xs flex items-center justify-center font-bold text-sm">১</div>
-                    <h3 class="font-display text-lg font-bold text-accent">{{ $p1Title }}</h3>
-                    <p class="text-body-md text-info/80 leading-relaxed">{{ $p1Desc }}</p>
-                </x-card>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-2.5 shadow-xs hover:shadow-md transition-all">
+                    <div class="w-9 h-9 bg-[#114575] text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-xs">১</div>
+                    <h3 class="font-display text-lg font-bold text-[#114575]">{{ $p1Title }}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ $p1Desc }}</p>
+                </div>
 
-                <x-card class="p-6 space-y-2 border-surface">
-                    <div class="w-8 h-8 bg-accent text-primary rounded-xs flex items-center justify-center font-bold text-sm">২</div>
-                    <h3 class="font-display text-lg font-bold text-accent">{{ $p2Title }}</h3>
-                    <p class="text-body-md text-info/80 leading-relaxed">{{ $p2Desc }}</p>
-                </x-card>
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-2.5 shadow-xs hover:shadow-md transition-all">
+                    <div class="w-9 h-9 bg-[#114575] text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-xs">২</div>
+                    <h3 class="font-display text-lg font-bold text-[#114575]">{{ $p2Title }}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ $p2Desc }}</p>
+                </div>
 
-                <x-card class="p-6 space-y-2 border-surface">
-                    <div class="w-8 h-8 bg-accent text-primary rounded-xs flex items-center justify-center font-bold text-sm">৩</div>
-                    <h3 class="font-display text-lg font-bold text-accent">{{ $p3Title }}</h3>
-                    <p class="text-body-md text-info/80 leading-relaxed">{{ $p3Desc }}</p>
-                </x-card>
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-2.5 shadow-xs hover:shadow-md transition-all">
+                    <div class="w-9 h-9 bg-[#114575] text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-xs">৩</div>
+                    <h3 class="font-display text-lg font-bold text-[#114575]">{{ $p3Title }}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ $p3Desc }}</p>
+                </div>
 
-                <x-card class="p-6 space-y-2 border-surface">
-                    <div class="w-8 h-8 bg-accent text-primary rounded-xs flex items-center justify-center font-bold text-sm">৪</div>
-                    <h3 class="font-display text-lg font-bold text-accent">{{ $p4Title }}</h3>
-                    <p class="text-body-md text-info/80 leading-relaxed">{{ $p4Desc }}</p>
-                </x-card>
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-2.5 shadow-xs hover:shadow-md transition-all">
+                    <div class="w-9 h-9 bg-[#114575] text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-xs">৪</div>
+                    <h3 class="font-display text-lg font-bold text-[#114575]">{{ $p4Title }}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ $p4Desc }}</p>
+                </div>
 
-                <x-card class="p-6 space-y-2 border-surface md:col-span-2">
-                    <div class="w-8 h-8 bg-accent text-primary rounded-xs flex items-center justify-center font-bold text-sm">৫</div>
-                    <h3 class="font-display text-lg font-bold text-accent">{{ $p5Title }}</h3>
-                    <p class="text-body-md text-info/80 leading-relaxed">{{ $p5Desc }}</p>
-                </x-card>
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-2.5 shadow-xs hover:shadow-md transition-all md:col-span-2">
+                    <div class="w-9 h-9 bg-[#114575] text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-xs">৫</div>
+                    <h3 class="font-display text-lg font-bold text-[#114575]">{{ $p5Title }}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ $p5Desc }}</p>
+                </div>
             </div>
         </div>
 
         <!-- District Context (ছাত্রশিবির নোয়াখালী দক্ষিণের ভূমিকা) -->
-        <div class="bg-surface rounded-lg p-8 space-y-4 border border-surface-alt">
-            <h2 class="font-display text-2xl font-bold text-accent">{{ $districtTitle }}</h2>
-            <div class="text-body-md text-info leading-relaxed whitespace-pre-line">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-4 shadow-xs hover:shadow-md transition-all">
+            <h2 class="font-display text-2xl font-bold text-[#114575] flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-[#00B3F1] rounded-full inline-block"></span>
+                <span>{{ $districtTitle }}</span>
+            </h2>
+            <div class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
                 {{ $districtBody }}
             </div>
         </div>

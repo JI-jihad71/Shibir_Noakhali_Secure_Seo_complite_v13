@@ -92,6 +92,7 @@ Route::get('/contact', [\App\Http\Controllers\PublicPageController::class, 'cont
 Route::post('/contact', [\App\Http\Controllers\PublicPageController::class, 'submitContact'])->middleware(['throttle:10,1'])->name('contact.submit');
 
 Route::get('/sitemap.xml', [\App\Http\Controllers\PublicPageController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\PublicPageController::class, 'robots'])->name('robots');
 Route::get('/dev-info', [\App\Http\Controllers\PublicPageController::class, 'devInfo'])->name('dev.info');
 
 // Breeze dashboard redirect (used by navigation.blade.php)
@@ -151,10 +152,11 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::get('settings', [\App\Http\Controllers\Admin\AdminSiteSettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [\App\Http\Controllers\Admin\AdminSiteSettingController::class, 'update'])->name('settings.update');
 
-        // Mail Configuration
+        // Mail Configuration & Live Template Preview
         Route::get('settings/mail', [\App\Http\Controllers\Admin\AdminMailSettingController::class, 'edit'])->name('settings.mail');
         Route::put('settings/mail', [\App\Http\Controllers\Admin\AdminMailSettingController::class, 'update'])->name('settings.mail.update');
         Route::post('settings/mail/test', [\App\Http\Controllers\Admin\AdminMailSettingController::class, 'sendTestEmail'])->name('settings.mail.test');
+        Route::get('settings/mail/preview', [\App\Http\Controllers\Admin\AdminMailSettingController::class, 'previewTemplate'])->name('settings.mail.preview');
 
         // Custom Mail Composer
         Route::get('mail/compose', [\App\Http\Controllers\Admin\AdminMailComposerController::class, 'create'])->name('mail.compose');

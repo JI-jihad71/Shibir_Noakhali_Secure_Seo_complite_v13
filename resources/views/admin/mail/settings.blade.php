@@ -1,24 +1,53 @@
 @extends('layouts.admin')
 
-@section('title', 'মেইল কনফিগারেশন (Mail Settings)')
+@section('title', 'মেইল কনফিগারেশন ও ব্র্যান্ডিং (Mail Settings & Templates)')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6" x-data="{
+    activeTab: 'smtp',
+    previewType: 'test',
+    previewUrl: '{{ route('admin.settings.mail.preview') }}?type=test',
+    updatePreview(type) {
+        this.previewType = type;
+        this.previewUrl = '{{ route('admin.settings.mail.preview') }}?type=' + type;
+    }
+}">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-primary p-6 rounded-xs border border-surface shadow-none">
         <div>
-            <h1 class="text-xl sm:text-2xl font-bold font-display text-on-primary">এসএমটিপি মেইল কনফিগারেশন</h1>
-            <p class="text-xs text-neutral-2 mt-1">সিস্টেম থেকে স্বয়ংক্রিয় ও কাস্টম ইমেইল প্রেরণের জন্য আপনার ডোমেইন বা মেইলবক্সের SMTP তথ্য কনফিগার করুন।</p>
+            <h1 class="text-xl sm:text-2xl font-bold font-display text-on-primary">এসএমটিপি মেইল কনফিগারেশন, ব্র্যান্ডিং ও টেমপ্লেট</h1>
+            <p class="text-xs text-neutral-2 mt-1">স্বয়ংক্রিয় ও কাস্টম ইমেইল প্রেরণের জন্য SMTP তথ্য, ব্র্যান্ডিং এবং এইচটিএমএল টেমপ্লেট প্রিভিউ পরিচালনা করুন।</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+            <a href="{{ route('admin.settings.edit') }}#mail-branding" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs font-semibold bg-surface hover:bg-surface-alt text-accent transition-colors no-underline">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                <span>মেইল ব্র্যান্ডিং সেটিংস</span>
+            </a>
+            <a href="{{ route('admin.mail.compose') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs font-semibold bg-accent hover:bg-on-primary text-primary transition-colors no-underline">
+                <svg class="w-4 h-4 text-accent-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                <span>কাস্টম মেইল কম্পোজার</span>
+            </a>
             <a href="{{ route('admin.mail.logs') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs font-semibold bg-surface hover:bg-surface-alt text-accent transition-colors no-underline">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-                <span>মেইল লগ দেখুন</span>
+                <span>মেইল লগ</span>
             </a>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Tab Bar -->
+    <div class="flex items-center gap-2 border-b border-surface">
+        <button type="button" @click="activeTab = 'smtp'" :class="activeTab === 'smtp' ? 'border-accent text-accent font-bold bg-white' : 'border-transparent text-neutral-500 hover:text-accent font-medium'" class="px-4 py-2.5 text-sm border-b-2 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+            <span>এসএমটিপি কনফিগারেশন</span>
+        </button>
+        <button type="button" @click="activeTab = 'preview'" :class="activeTab === 'preview' ? 'border-accent text-accent font-bold bg-white' : 'border-transparent text-neutral-500 hover:text-accent font-medium'" class="px-4 py-2.5 text-sm border-b-2 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+            <span>লাইভ ইমেইল টেমপ্লেট প্রিভিউয়ার</span>
+        </button>
+    </div>
+
+    <!-- Tab 1: SMTP Settings Form -->
+    <div x-show="activeTab === 'smtp'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Main SMTP Settings Form (2 cols) -->
         <div class="lg:col-span-2">
             <form action="{{ route('admin.settings.mail.update') }}" method="POST" class="bg-primary p-6 rounded-xs border border-surface shadow-none space-y-6">
@@ -146,9 +175,44 @@
                 <ul class="list-disc list-inside space-y-1.5 text-neutral-600">
                     <li>cPanel মেইলবক্সের জন্য সাধারণত Host: <code class="bg-white px-1 py-0.5 rounded text-accent">mail.yourdomain.org</code> এবং Port: <code class="bg-white px-1 py-0.5 rounded text-accent">587 (TLS)</code> হয়।</li>
                     <li>Gmail SMTP ব্যবহার করতে চাইলে Google অ্যাকাউন্টে 2-Step Verification অন করে <strong>App Password</strong> তৈরি করতে হবে।</li>
-                    <li>সেটিংস পরিবর্তন করার পর টেস্ট ইমেইল পাঠিয়ে নিশ্চিত করুন।</li>
+                    <li>ইমেইলের লোগো ও ব্র্যান্ড কালার কাস্টমাইজ করতে <a href="{{ route('admin.settings.edit') }}#mail-branding" class="text-accent underline font-semibold">ওয়েবসাইট সেটিংস</a> অপশনে যান।</li>
                 </ul>
             </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Live Template Previewer -->
+    <div x-show="activeTab === 'preview'" class="space-y-4">
+        <div class="bg-primary p-4 rounded-xs border border-surface flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-accent uppercase tracking-wider">টেমপ্লেট নির্বাচন করুন:</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" @click="updatePreview('test')" :class="previewType === 'test' ? 'bg-accent text-white font-bold' : 'bg-surface text-accent hover:bg-surface-alt'" class="px-3 py-1 text-xs rounded-xs transition-colors">
+                        টেস্ট ইমেইল
+                    </button>
+                    <button type="button" @click="updatePreview('membership-confirmation')" :class="previewType === 'membership-confirmation' ? 'bg-accent text-white font-bold' : 'bg-surface text-accent hover:bg-surface-alt'" class="px-3 py-1 text-xs rounded-xs transition-colors">
+                        সদস্যপদ প্রাপ্তি স্বীকার
+                    </button>
+                    <button type="button" @click="updatePreview('membership-reply')" :class="previewType === 'membership-reply' ? 'bg-accent text-white font-bold' : 'bg-surface text-accent hover:bg-surface-alt'" class="px-3 py-1 text-xs rounded-xs transition-colors">
+                        আবেদন অনুমোদন/উত্তর
+                    </button>
+                    <button type="button" @click="updatePreview('contact-reply')" :class="previewType === 'contact-reply' ? 'bg-accent text-white font-bold' : 'bg-surface text-accent hover:bg-surface-alt'" class="px-3 py-1 text-xs rounded-xs transition-colors">
+                        যোগাযোগ বার্তার উত্তর
+                    </button>
+                    <button type="button" @click="updatePreview('custom')" :class="previewType === 'custom' ? 'bg-accent text-white font-bold' : 'bg-surface text-accent hover:bg-surface-alt'" class="px-3 py-1 text-xs rounded-xs transition-colors">
+                        কাস্টম নোটিশ/বার্তা
+                    </button>
+                </div>
+            </div>
+            <a :href="previewUrl" target="_blank" class="inline-flex items-center gap-1 text-xs text-accent hover:underline font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                <span>নতুন ট্যাবে খুলুন</span>
+            </a>
+        </div>
+
+        <!-- Preview Container Iframe -->
+        <div class="bg-neutral-100 p-4 rounded-xs border border-surface flex justify-center">
+            <iframe :src="previewUrl" class="w-full max-w-[700px] h-[650px] bg-white rounded-md shadow-sm border border-neutral-300"></iframe>
         </div>
     </div>
 </div>

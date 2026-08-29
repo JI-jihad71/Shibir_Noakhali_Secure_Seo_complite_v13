@@ -244,6 +244,7 @@ class PublicPagesTest extends TestCase
             'phone'        => '+880 1800-000000',
             'skills_input' => 'PHP, Laravel, Tailwind CSS, Alpine.js',
             'bio'          => 'Full stack web developer specialized in Laravel.',
+            'website_url'  => 'https://ziaulislam.dev',
             'github_url'   => 'https://github.com/ziaulislam',
             'facebook_url' => 'https://facebook.com/ziaulislam',
             'linkedin_url' => 'https://linkedin.com/in/ziaulislam',
@@ -251,9 +252,10 @@ class PublicPagesTest extends TestCase
 
         $response->assertRedirect(route('admin.developer.edit'));
         $this->assertDatabaseHas('developer_info', [
-            'name'  => 'MD Ziaul Islam',
-            'email' => 'ziaul@example.com',
-            'phone' => '+880 1800-000000',
+            'name'        => 'MD Ziaul Islam',
+            'email'       => 'ziaul@example.com',
+            'website_url' => 'https://ziaulislam.dev',
+            'phone'       => '+880 1800-000000',
         ]);
     }
 
@@ -269,6 +271,7 @@ class PublicPagesTest extends TestCase
             'phone'        => '+880 1800-000000',
             'skills'       => ['PHP', 'Laravel', 'MySQL'],
             'bio'          => 'Full stack web developer specialized in Laravel.',
+            'website_url'  => 'https://ziaulislam.dev',
             'github_url'   => 'https://github.com/ziaulislam',
             'facebook_url' => 'https://facebook.com/ziaulislam',
             'linkedin_url' => 'https://linkedin.com/in/ziaulislam',
@@ -280,6 +283,7 @@ class PublicPagesTest extends TestCase
         $response->assertSee('19 years');
         $response->assertSee('HSC Passed (2026)');
         $response->assertSee('কর্মী');
+        $response->assertSee('https://ziaulislam.dev');
         $response->assertSee('ziaul@example.com');
         $response->assertSee('+880 1800-000000');
         $response->assertSee('Laravel');

@@ -18,6 +18,7 @@ class DeveloperInfo extends Model
         'email',
         'phone',
         'skills',
+        'website_url',
         'github_url',
         'facebook_url',
         'linkedin_url',

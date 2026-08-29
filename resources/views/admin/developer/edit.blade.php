@@ -128,24 +128,41 @@
             </div>
         </div>
 
-        <!-- Social Profiles -->
+        <!-- Social Profiles & Website -->
         <div class="space-y-4 pt-4 border-t border-surface">
             <h3 class="font-display text-base font-bold text-accent border-b border-surface pb-2">সোশ্যাল ও প্রফেশনাল প্রোফাইল লিংক</h3>
 
             <div class="space-y-3">
                 <div class="space-y-1">
+                    <label class="block text-sm font-semibold text-info">ব্যক্তিগত/প্রফেশনাল ওয়েবসাইট (Website URL)</label>
+                    <input type="url" name="website_url" value="{{ old('website_url', $developer->website_url ?? '') }}" placeholder="https://yourportfolio.com" class="w-full text-sm border-surface rounded-xs px-3 py-2 focus:ring-accent focus:border-accent">
+                    @error('website_url')
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1">
                     <label class="block text-sm font-semibold text-info">GitHub প্রোফাইল লিংক</label>
                     <input type="url" name="github_url" value="{{ old('github_url', $developer->github_url ?? '') }}" placeholder="https://github.com/username" class="w-full text-sm border-surface rounded-xs px-3 py-2 focus:ring-accent focus:border-accent">
+                    @error('github_url')
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="space-y-1">
                     <label class="block text-sm font-semibold text-info">Facebook প্রোফাইল লিংক</label>
                     <input type="url" name="facebook_url" value="{{ old('facebook_url', $developer->facebook_url ?? '') }}" placeholder="https://facebook.com/username" class="w-full text-sm border-surface rounded-xs px-3 py-2 focus:ring-accent focus:border-accent">
+                    @error('facebook_url')
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="space-y-1">
                     <label class="block text-sm font-semibold text-info">LinkedIn প্রোফাইল লিংক</label>
                     <input type="url" name="linkedin_url" value="{{ old('linkedin_url', $developer->linkedin_url ?? '') }}" placeholder="https://linkedin.com/in/username" class="w-full text-sm border-surface rounded-xs px-3 py-2 focus:ring-accent focus:border-accent">
+                    @error('linkedin_url')
+                        <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
         </div>

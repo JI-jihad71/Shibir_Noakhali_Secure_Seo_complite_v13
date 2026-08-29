@@ -214,7 +214,7 @@ class MailSystemTest extends TestCase
         $this->assertDatabaseHas('mail_logs', [
             'to_address' => 'custom.recipient@example.com',
             'type'       => 'custom',
-            'status'     => 'queued',
+            'status'     => 'sent',
         ]);
     }
 
@@ -274,5 +274,15 @@ class MailSystemTest extends TestCase
 
         $this->assertEquals('sent', $log->fresh()->status);
         $this->assertNotNull($log->fresh()->sent_at);
+    }
+
+    public function test_super_admin_can_preview_all_email_templates(): void
+    {
+        $templates = ['test', 'contact-reply', 'membership-confirmation', 'membership-reply', 'custom'];
+
+        foreach ($templates as $template) {
+            $response = $this->actingAs($this->superAdmin)->get(route('admin.settings.mail.preview', ['type' => $template]));
+            $response->assertStatus(200);
+        }
     }
 }

@@ -11,11 +11,12 @@ export default {
 
     theme: {
         screens: {
-            'sm': '375px',
+            'xs': '420px',
+            'sm': '640px',
             'md': '768px',
             'lg': '1024px',
             'xl': '1280px',
-            '2xl': '1440px',
+            '2xl': '1536px',
         },
         extend: {
             colors: {
@@ -58,24 +59,19 @@ export default {
             fontSize: {
                 'display-xl': ['82.26px', { lineHeight: '1.1', letterSpacing: '0px' }],
                 'display-lg': ['79.35px', { lineHeight: '1.05', letterSpacing: '0px' }],
-                'display-md': ['67.73px', { lineHeight: '1.2', letterSpacing: '0px' }],
-                'display-sm': ['47.10px', { lineHeight: '1.2', letterSpacing: '0px' }],
-                'display-sm-loose': ['47.10px', { lineHeight: '1.5', letterSpacing: '0px' }],
-                'heading': ['33.79px', { lineHeight: '1.5', letterSpacing: '0px' }],
-                'body-xl': ['25.20px', { lineHeight: '1.35', letterSpacing: '0px' }],
-                'body-lg-loose': ['19.67px', { lineHeight: '1.5', letterSpacing: '0px' }],
-                'body-lg': ['19.67px', { lineHeight: '1.2', letterSpacing: '0px' }],
-                'body-lg-2': ['19.67px', { lineHeight: '1.3', letterSpacing: '0px' }],
-                'body-md': ['16.09px', { lineHeight: '1.5', letterSpacing: '0px' }],
-                'body-md-tight': ['16.09px', { lineHeight: '1.2', letterSpacing: '0px' }],
-                'button': ['13.79px', { lineHeight: '1.5', letterSpacing: '0px' }],
-                'caption': ['10.32px', { lineHeight: '1.2', letterSpacing: '0px' }],
+                'display-md': ['48px', { lineHeight: '1.15', letterSpacing: '0px' }],
+                'display-sm': ['36px', { lineHeight: '1.2', letterSpacing: '0px' }],
+                heading: ['26.67px', { lineHeight: '1.25', letterSpacing: '0px' }],
+                subheading: ['20px', { lineHeight: '1.3', letterSpacing: '0px' }],
+                'body-lg-loose': ['18.25px', { lineHeight: '28.8px', letterSpacing: '0px' }],
+                'body-lg': ['18.25px', { lineHeight: '1.5', letterSpacing: '0px' }],
+                'body-md': ['14.6px', { lineHeight: '1.5', letterSpacing: '0px' }],
+                caption: ['12px', { lineHeight: '1.4', letterSpacing: '0px' }],
             },
             boxShadow: {
-                'focus-primary': '0 0 0 0.2rem rgba(17, 69, 117, 0.25)',
-                'focus-success': '0 0 0 0.2rem rgba(18, 161, 109, 0.25)',
-                'focus-danger': '0 0 0 0.2rem rgba(161, 47, 31, 0.25)',
-            }
+                none: 'none',
+                xs: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+            },
         },
     },
 

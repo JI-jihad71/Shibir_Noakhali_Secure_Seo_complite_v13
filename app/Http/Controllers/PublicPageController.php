@@ -300,6 +300,27 @@ class PublicPageController extends Controller
             ->header('Content-Type', 'text/xml');
     }
 
+    public function robots()
+    {
+        $robotsSetting = \App\Models\SiteSetting::get('seo_robots', 'index, follow');
+        $sitemapUrl = route('sitemap');
+
+        $content = "User-agent: *\n";
+        if (str_contains($robotsSetting, 'noindex')) {
+            $content .= "Disallow: /\n";
+        } else {
+            $content .= "Allow: /\n";
+            $content .= "Disallow: /admin/\n";
+            $content .= "Disallow: /install/\n";
+            $content .= "Disallow: /dashboard\n";
+            $content .= "Disallow: /storage/tmp/\n";
+        }
+        $content .= "\nSitemap: {$sitemapUrl}\n";
+
+        return response($content, 200)
+            ->header('Content-Type', 'text/plain');
+    }
+
     public function devInfo()
     {
         $developer = DeveloperInfo::first();

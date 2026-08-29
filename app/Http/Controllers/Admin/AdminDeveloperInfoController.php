@@ -26,6 +26,7 @@ class AdminDeveloperInfoController extends Controller
             'phone'        => 'nullable|string|max:50',
             'skills_input' => 'nullable|string|max:1000',
             'bio'          => 'nullable|string|max:5000',
+            'website_url'  => 'nullable|url|max:255',
             'github_url'   => 'nullable|url|max:255',
             'facebook_url' => 'nullable|url|max:255',
             'linkedin_url' => 'nullable|url|max:255',
@@ -40,6 +41,7 @@ class AdminDeveloperInfoController extends Controller
         $developer->email = $validated['email'] ?? null;
         $developer->phone = $validated['phone'] ?? null;
         $developer->bio = $validated['bio'] ?? null;
+        $developer->website_url = $validated['website_url'] ?? null;
         $developer->github_url = $validated['github_url'] ?? null;
         $developer->facebook_url = $validated['facebook_url'] ?? null;
         $developer->linkedin_url = $validated['linkedin_url'] ?? null;

@@ -39,24 +39,42 @@ class AdminMailComposerController extends Controller
             $attachmentPath = storage_path('app/' . $attachmentPath);
         }
 
-        // Queue custom mailable
-        Mail::to($validated['to_email'])->queue(
-            new CustomMailMailable(
+        try {
+            // Apply latest database SMTP configuration
+            \App\Models\MailSetting::applyConfig();
+
+            // Send custom mailable
+            Mail::to($validated['to_email'])->send(
+                new CustomMailMailable(
+                    $validated['to_email'],
+                    $validated['subject'],
+                    $validated['message'],
+                    $attachmentPath
+                )
+            );
+
+            // Record mail log as sent
+            MailLog::log(
                 $validated['to_email'],
                 $validated['subject'],
-                $validated['message'],
-                $attachmentPath
-            )
-        );
+                'custom',
+                'sent'
+            );
 
-        // Record mail log as queued
-        MailLog::log(
-            $validated['to_email'],
-            $validated['subject'],
-            'custom',
-            'queued'
-        );
+            return redirect()->route('admin.mail.compose')->with('success', "ইমেইলটি সফলভাবে {$validated['to_email']} ঠিকানায় পাঠানো হয়েছে।");
+        } catch (\Throwable $e) {
+            // Record failed mail log
+            MailLog::log(
+                $validated['to_email'],
+                $validated['subject'],
+                'custom',
+                'failed',
+                $e->getMessage()
+            );
 
-        return redirect()->route('admin.mail.compose')->with('success', "ইমেইলটি সফলভাবে কিউতে যোগ করা হয়েছে এবং {$validated['to_email']} ঠিকানায় পাঠানো হচ্ছে।");
+            return redirect()->route('admin.mail.compose')
+                ->withInput()
+                ->with('error', "ইমেইল প্রেরণে ত্রুটি হয়েছে: " . $e->getMessage() . "। অনুগ্রহ করে 'মেইল সেটিংস' পেজে গিয়ে আপনার SMTP কনফিগারেশন চেক করুন।");
+        }
     }
 }

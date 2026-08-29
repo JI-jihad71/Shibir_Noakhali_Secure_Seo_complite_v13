@@ -35,6 +35,69 @@ class AdminSiteSettingController extends Controller
             'map_embed_code',
             'timezone',
 
+            // SEO & Webmaster Suite
+            'seo_meta_title_bn',
+            'seo_meta_title_en',
+            'seo_meta_title_separator',
+            'seo_meta_description_bn',
+            'seo_meta_description_en',
+            'seo_meta_keywords_bn',
+            'seo_meta_keywords_en',
+            'seo_canonical_url',
+            'seo_author',
+            'seo_publisher',
+            'seo_robots',
+            'seo_og_title',
+            'seo_og_description',
+            'seo_og_type',
+            'seo_twitter_card',
+            'seo_twitter_handle',
+            'seo_twitter_title',
+            'seo_twitter_description',
+            'seo_google_verification',
+            'seo_bing_verification',
+            'seo_pinterest_verification',
+            'seo_yandex_verification',
+            'seo_google_analytics_id',
+            'seo_gtm_id',
+            'seo_custom_head_scripts',
+            'seo_custom_footer_scripts',
+
+            // Global Theme & Template Customization
+            'theme_primary_color',
+            'theme_accent_color',
+            'theme_accent_secondary',
+            'theme_surface_color',
+            'theme_header_style',
+            'theme_container_width',
+            'theme_border_radius',
+            'theme_announcement_enabled',
+            'theme_announcement_text_bn',
+            'theme_announcement_text_en',
+            'theme_announcement_link',
+            'theme_announcement_btn_text',
+            'theme_announcement_bg',
+            'theme_floating_widget_enabled',
+            'theme_floating_whatsapp',
+            'theme_floating_telegram',
+            'theme_back_to_top',
+            'custom_css_global',
+            'custom_js_global',
+
+            // Email Branding Customization
+            'mail_branding_primary_color',
+            'mail_branding_accent_color',
+            'mail_branding_header_title',
+            'mail_branding_header_subtitle',
+            'mail_branding_footer_text',
+            'mail_branding_copyright',
+            'mail_branding_help_phone',
+            'mail_branding_support_email',
+            'mail_branding_social_facebook',
+            'mail_branding_social_youtube',
+            'mail_branding_social_telegram',
+            'mail_branding_social_twitter',
+
             // About Page Dynamic Fields
             'about_header_tagline_bn',
             'about_header_tagline_en',
@@ -130,6 +193,48 @@ class AdminSiteSettingController extends Controller
             SiteSetting::set('site_favicon', null);
         }
 
-        return redirect()->route('admin.settings.edit')->with('success', 'ওয়েবসাইটের সেটিংস সফলভাবে সংরক্ষিত হয়েছে (Site settings saved successfully).');
+        // SEO OpenGraph default share image handling
+        if ($request->hasFile('seo_og_image')) {
+            $request->validate([
+                'seo_og_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            ]);
+
+            $oldOgImage = SiteSetting::get('seo_og_image');
+            if ($oldOgImage && Storage::disk('public')->exists($oldOgImage)) {
+                Storage::disk('public')->delete($oldOgImage);
+            }
+
+            $path = $request->file('seo_og_image')->store('settings', 'public');
+            SiteSetting::set('seo_og_image', $path);
+        } elseif ($request->boolean('remove_seo_og_image')) {
+            $oldOgImage = SiteSetting::get('seo_og_image');
+            if ($oldOgImage && Storage::disk('public')->exists($oldOgImage)) {
+                Storage::disk('public')->delete($oldOgImage);
+            }
+            SiteSetting::set('seo_og_image', null);
+        }
+
+        // Email Branding Header Logo
+        if ($request->hasFile('mail_branding_logo')) {
+            $request->validate([
+                'mail_branding_logo' => 'nullable|image|mimes:jpeg,png,jpg,svg,webp|max:4096',
+            ]);
+
+            $oldMailLogo = SiteSetting::get('mail_branding_logo');
+            if ($oldMailLogo && Storage::disk('public')->exists($oldMailLogo)) {
+                Storage::disk('public')->delete($oldMailLogo);
+            }
+
+            $path = $request->file('mail_branding_logo')->store('settings', 'public');
+            SiteSetting::set('mail_branding_logo', $path);
+        } elseif ($request->boolean('remove_mail_branding_logo')) {
+            $oldMailLogo = SiteSetting::get('mail_branding_logo');
+            if ($oldMailLogo && Storage::disk('public')->exists($oldMailLogo)) {
+                Storage::disk('public')->delete($oldMailLogo);
+            }
+            SiteSetting::set('mail_branding_logo', null);
+        }
+
+        return redirect()->route('admin.settings.edit')->with('success', 'ওয়েবসাইটের সেটিংস, এসইও ও গ্লোবাল টেমপ্লেট ডিজাইন সফলভাবে সংরক্ষিত হয়েছে (All settings saved successfully).');
     }
 }

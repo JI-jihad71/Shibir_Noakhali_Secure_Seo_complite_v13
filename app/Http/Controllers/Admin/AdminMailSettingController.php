@@ -90,4 +90,60 @@ class AdminMailSettingController extends Controller
             return redirect()->back()->with('error', "ইমেইল প্রেরণে ত্রুটি: {$errorMessage}");
         }
     }
+
+    /**
+     * Preview an email template rendered with sample dummy data.
+     */
+    public function previewTemplate(Request $request)
+    {
+        $type = $request->query('type', 'test');
+
+        switch ($type) {
+            case 'test':
+                return (new \App\Mail\TestEmailMailable())->render();
+
+            case 'contact-reply':
+                $dummyMsg = new \App\Models\ContactMessage([
+                    'name' => 'আব্দুল্লাহ আল মাহমুদ',
+                    'email' => 'abdullah@example.com',
+                    'phone' => '01812345678',
+                    'subject' => 'সংগঠনের সদস্য হওয়ার বিষয়ে তথ্য জানতে চাই',
+                    'message' => 'আসসালামু আলাইকুম। আমি নোয়াখালী সরকারি কলেজের ছাত্র। আমি ছাত্রশিবিরের সাথে যুক্ত হতে ইচ্ছুক। দয়া করে বিস্তারিত জানাবেন।',
+                ]);
+                $replyBody = "ওয়ালাইকুম আসসালাম ওয়া রাহমাতুল্লাহ।\n\nআপনার আগ্রহের জন্য আন্তরিক ধন্যবাদ ও মুবারকবাদ। নোয়াখালী জেলা দক্ষিণ শাখার পক্ষ থেকে আপনাকে স্বাগত জানাই। আপনি আমাদের ওয়েবসাইটে অনলাইন সদস্যপদ ফরম পূরণ করতে পারেন অথবা আপনার নিকটস্থ থানা বা কলেজ শাখার দায়িত্বশীলের সাথে যোগাযোগ করতে পারেন।\n\nআল্লাহ আপনাকে দ্বীনের পথে অটল রাখুন।\n\nশুভেচ্ছান্তে,\nদপ্তর সম্পাদক, বাংলাদেশ ইসলামী ছাত্রশিবির, নোয়াখালী জেলা দক্ষিণ শাখা।";
+                $replySubject = 'Re: সংগঠনের সদস্য হওয়ার বিষয়ে তথ্য জানতে চাই';
+                return (new \App\Mail\ContactMessageReplyMailable($dummyMsg, $replyBody, $replySubject))->render();
+
+            case 'membership-confirmation':
+                $dummyApp = new \App\Models\MembershipApplication([
+                    'name' => 'মুহাম্মদ তানভীর হাসান',
+                    'email' => 'tanvir@example.com',
+                    'phone' => '01711223344',
+                    'thana' => 'সদর',
+                    'institution' => 'নোয়াখালী জিলা স্কুল',
+                    'class_year' => 'দশম শ্রেণি',
+                    'status' => 'pending',
+                ]);
+                return (new \App\Mail\MembershipConfirmationMailable($dummyApp))->render();
+
+            case 'membership-reply':
+                $dummyApp = new \App\Models\MembershipApplication([
+                    'name' => 'মুহাম্মদ তানভীর হাসান',
+                    'email' => 'tanvir@example.com',
+                    'phone' => '01711223344',
+                    'thana' => 'সদর',
+                    'institution' => 'নোয়াখালী জিলা স্কুল',
+                    'class_year' => 'দশম শ্রেণি',
+                ]);
+                $replyBody = "প্রিয় ভাই তানভীর হাসান,\n\nআসসালামু আলাইকুম। আপনার সদস্যপদ আবেদনটি পর্যালোচনা করা হয়েছে। আপনার সাথে আমাদের স্থানীয় থানা সভাপতি শীঘ্রই যোগাযোগ করবেন।\n\nআল্লাহ আপনাকে উত্তম প্রতিদান দিন।\n\nধন্যবাদান্তে,\nমানবসম্পদ বিভাগ, বাংলাদেশ ইসলামী ছাত্রশিবির, নোয়াখালী জেলা দক্ষিণ।";
+                $replySubject = 'আপনার সদস্যপদ আবেদন সংক্রান্ত বার্তা';
+                return (new \App\Mail\MembershipReplyMailable($dummyApp, $replyBody, $replySubject))->render();
+
+            case 'custom':
+            default:
+                $subject = 'ইসলামী ছাত্রশিবিরের বিশেষ নোটিশ ও শুভেচ্ছা বার্তা';
+                $body = "সম্মানিত ভাই,\n\nআসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।\nবাংলাদেশ ইসলামী ছাত্রশিবির নোয়াখালী জেলা দক্ষিণ শাখার পক্ষ থেকে আপনাকে আন্তরিক শুভেচ্ছা ও মুবারকবাদ।\n\nজ্ঞান, চরিত্র ও ইসলামি মূল্যবোধে বলীয়ান হয়ে একটি সুন্দর ও ইনসাফভিত্তিক সমাজ গঠনে ছাত্রসমাজের ঐক্যবদ্ধ প্রচেষ্টাই আমাদের লক্ষ্য। আমাদের চলমান কর্মসূচি ও সমাজসেবামূলক কার্যক্রমে আপনার আন্তরিক দোয়া ও সহযোগিতা প্রত্যাশা করছি।\n\nআল্লাহ আমাদের সকলকে সত্য ও ন্যায়ের পথে পরিচালিত করুন।";
+                return (new \App\Mail\CustomMailMailable('user@example.com', $subject, $body))->render();
+        }
+    }
 }
