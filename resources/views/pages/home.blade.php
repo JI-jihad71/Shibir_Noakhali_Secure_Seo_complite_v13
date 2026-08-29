@@ -204,13 +204,13 @@
         <svg class="w-5 sm:w-6 h-5 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
     </button>
 
-    {{-- Indicator dots --}}
-    <div class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full">
+    {{-- Minimalist Sleek Indicator dots --}}
+    <div class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
         @foreach($sliders as $index => $slide)
         <button
             @click="goTo({{ $index }})"
-            :class="current === {{ $index }} ? 'bg-[#00B3F1] w-7 sm:w-8' : 'bg-white/60 w-2.5 sm:w-3 hover:bg-white'"
-            class="h-2.5 rounded-full transition-all duration-300 focus:outline-none shadow-xs"
+            :class="current === {{ $index }} ? 'bg-[#00B3F1] w-4.5 sm:w-5' : 'bg-white/50 w-1.5 sm:w-2 hover:bg-white'"
+            class="h-1.5 sm:h-2 rounded-full transition-all duration-300 focus:outline-none drop-shadow-sm"
             aria-label="Go to slide {{ $index + 1 }}"
         ></button>
         @endforeach
