@@ -100,7 +100,7 @@ Route::get('/dashboard', function () {
     return redirect()->route('admin.dashboard');
 })->middleware(['auth'])->name('dashboard');
 
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'two_factor'])->prefix('admin')->name('admin.')->group(function () {
     // Admin Dashboard
     Route::get('/', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('dashboard');
 
@@ -172,8 +172,30 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::get('developer', [\App\Http\Controllers\Admin\AdminDeveloperInfoController::class, 'edit'])->name('developer.edit');
         Route::put('developer', [\App\Http\Controllers\Admin\AdminDeveloperInfoController::class, 'update'])->name('developer.update');
 
+        // Security & Firewall Management
+        Route::prefix('security')->name('security.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'index'])->name('index');
+            Route::get('blocked', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'blockedIps'])->name('blocked');
+            Route::post('block', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'blockIp'])->name('block');
+            Route::post('unblock/{id}', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'unblockIp'])->name('unblock');
+            Route::delete('blocked/{id}', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'destroyBlockedIp'])->name('blocked.destroy');
+            Route::post('whitelist', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'whitelistIp'])->name('whitelist.add');
+            Route::delete('whitelist/{id}', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'removeWhitelistIp'])->name('whitelist.remove');
+            Route::get('logs', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'logs'])->name('logs');
+            Route::post('logs/clear', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'clearLogs'])->name('logs.clear');
+            Route::get('settings', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'settings'])->name('settings');
+            Route::post('settings', [\App\Http\Controllers\Admin\AdminSecurityController::class, 'updateSettings'])->name('settings.update');
+        });
+
         Route::resource('users', \App\Http\Controllers\Admin\AdminUserController::class);
     });
+});
+
+// 2FA Verification Routes
+Route::middleware('web')->group(function () {
+    Route::get('/2fa', [\App\Http\Controllers\Auth\TwoFactorController::class, 'show'])->name('2fa.show');
+    Route::post('/2fa', [\App\Http\Controllers\Auth\TwoFactorController::class, 'verify'])->middleware(['throttle:6,1'])->name('2fa.verify');
+    Route::post('/2fa/resend', [\App\Http\Controllers\Auth\TwoFactorController::class, 'resend'])->middleware(['throttle:3,1'])->name('2fa.resend');
 });
 
 Route::middleware('auth')->group(function () {

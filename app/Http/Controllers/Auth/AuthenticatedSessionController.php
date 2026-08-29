@@ -24,7 +24,12 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $loginCompleted = $request->authenticate();
+
+        // If 2FA is required, redirect to the 2FA OTP verification screen
+        if ($loginCompleted === false) {
+            return redirect()->route('2fa.show');
+        }
 
         $request->session()->regenerate();
 

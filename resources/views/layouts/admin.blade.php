@@ -191,6 +191,35 @@
                         <span>মেইল সেটিংস</span>
                     </a>
 
+                    <!-- Security & Firewall Section -->
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-2 px-3 pt-3 pb-1 flex items-center justify-between">
+                        <span>নিরাপত্তা ও ফায়ারওয়াল</span>
+                        @php $activeBlockedCount = \App\Models\SecurityBlockedIp::where('is_active', true)->count(); @endphp
+                        @if($activeBlockedCount > 0)
+                            <span class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-rose-500 text-white">{{ $activeBlockedCount }}</span>
+                        @endif
+                    </div>
+
+                    <a href="{{ route('admin.security.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xs font-medium text-sm transition-colors no-underline {{ request()->routeIs('admin.security.index') ? 'bg-accent text-primary font-semibold' : 'text-info hover:bg-surface hover:text-accent' }}">
+                        <svg class="w-5 h-5 flex-shrink-0 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <span>সিকিউরিটি ওভারভিউ</span>
+                    </a>
+
+                    <a href="{{ route('admin.security.blocked') }}" class="flex items-center gap-3 px-3 py-2 rounded-xs font-medium text-sm transition-colors no-underline {{ request()->routeIs('admin.security.blocked*') ? 'bg-accent text-primary font-semibold' : 'text-info hover:bg-surface hover:text-accent' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                        <span>আইপি ব্লকলিস্ট</span>
+                    </a>
+
+                    <a href="{{ route('admin.security.logs') }}" class="flex items-center gap-3 px-3 py-2 rounded-xs font-medium text-sm transition-colors no-underline {{ request()->routeIs('admin.security.logs*') ? 'bg-accent text-primary font-semibold' : 'text-info hover:bg-surface hover:text-accent' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        <span>অ্যাক্টিভিটি ও অ্যাটাক লগ</span>
+                    </a>
+
+                    <a href="{{ route('admin.security.settings') }}" class="flex items-center gap-3 px-3 py-2 rounded-xs font-medium text-sm transition-colors no-underline {{ request()->routeIs('admin.security.settings*') ? 'bg-accent text-primary font-semibold' : 'text-info hover:bg-surface hover:text-accent' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <span>ফায়ারওয়াল ও 2FA সেটিংস</span>
+                    </a>
+
                     <!-- Administration Section -->
                     <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-2 px-3 pt-3 pb-1">
                         প্রশাসন (সেটিংস ও ইউজারস)

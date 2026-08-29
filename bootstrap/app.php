@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\FirewallProtection::class);
+
         $middleware->web(append: [
             \App\Http\Middleware\RedirectIfUninstalled::class,
             \App\Http\Middleware\SetLocale::class,
@@ -18,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->alias([
             'super_admin' => \App\Http\Middleware\RequireSuperAdmin::class,
+            'two_factor'  => \App\Http\Middleware\EnsureTwoFactorAuthenticated::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
