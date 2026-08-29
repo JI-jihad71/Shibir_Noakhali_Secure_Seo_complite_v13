@@ -45,6 +45,29 @@
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">আপনার ওয়েবসাইট ও ডাটাবেজ সফলভাবে কনফিগার হয়েছে এবং সম্পূর্ণভাবে ব্যবহারের জন্য প্রস্তুত।</p>
             </div>
 
+            <!-- Security Status Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-left">
+                <div class="bg-emerald-50/80 border border-emerald-200 text-emerald-900 rounded-xl p-3.5 space-y-1">
+                    <div class="flex items-center gap-2 font-bold text-emerald-800">
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <span>ফায়ারওয়াল (WAF) সক্রিয়</span>
+                    </div>
+                    <p class="text-emerald-800/90 text-[11px] leading-relaxed">
+                        ডিরেক্টরি প্রোবিং (১০ বার লিমিট), ব্রুট-ফোর্স প্রটেকশন ও হনিপট সক্রিয় রয়েছে।
+                    </p>
+                </div>
+
+                <div class="bg-blue-50/80 border border-blue-200 text-blue-900 rounded-xl p-3.5 space-y-1">
+                    <div class="flex items-center gap-2 font-bold text-blue-800">
+                        <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <span>২-ফ্যাক্টর (2FA) প্রস্তুত</span>
+                    </div>
+                    <p class="text-blue-800/90 text-[11px] leading-relaxed">
+                        অ্যাডমিন প্যানেলের সিকিউরিটি সেটিংস থেকে যেকোনো সময় 2FA চালু করতে পারবেন।
+                    </p>
+                </div>
+            </div>
+
             <!-- Security Lock Notice -->
             <div class="bg-amber-50/80 border border-amber-200 text-amber-900 rounded-xl p-4 sm:p-5 text-xs text-left space-y-1.5">
                 <div class="flex items-center gap-2 font-bold text-amber-800">

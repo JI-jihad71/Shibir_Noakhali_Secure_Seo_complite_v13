@@ -201,10 +201,10 @@ class InstallWizardTest extends TestCase
 
     public function test_prevent_reinstall_middleware_permanently_locks_install_routes_when_lock_file_exists(): void
     {
-        // Create lock file
-        File::put($this->lockPath, json_encode(['installed_at' => now()->toIso8601String()]));
+        // Simulate installed state
+        File::put(storage_path('installed.lock'), json_encode(['installed_at' => now()->toIso8601String()]));
 
-        // Attempting to visit /install should be blocked and redirected to home
+        // Attempting to visit any /install routes should redirect to home
         $response = $this->get('/install');
         $response->assertRedirect('/');
 
@@ -216,5 +216,17 @@ class InstallWizardTest extends TestCase
 
         $response = $this->get('/install/process');
         $response->assertRedirect('/');
+    }
+
+    public function test_seeder_initializes_security_settings_and_whitelisted_ips(): void
+    {
+        \Illuminate\Support\Facades\Artisan::call('migrate');
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $this->assertEquals('1', \App\Models\SecuritySetting::get('waf_enabled'));
+        $this->assertEquals('10', \App\Models\SecuritySetting::get('max_probing_attempts'));
+        $this->assertEquals('5', \App\Models\SecuritySetting::get('max_login_attempts'));
+        $this->assertTrue(\App\Models\SecurityWhitelistedIp::isWhitelisted('127.0.0.1'));
+        $this->assertTrue(\App\Models\SecurityWhitelistedIp::isWhitelisted('::1'));
     }
 }

@@ -72,10 +72,12 @@
             <svg class="w-4 h-4 text-[#00B3F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z"></path></svg>
             <span>ইনস্টলেশন প্রক্রিয়া চলাকালীন সিস্টেমে যা ঘটবে:</span>
         </p>
-        <ul class="list-disc list-inside space-y-1 text-slate-700 pl-1">
+        <ul class="list-disc list-inside space-y-1.5 text-slate-700 pl-1">
             <li>নতুন ও নিরাপদ <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-900">.env</code> ফাইল তৈরি এবং ইউনিক অ্যাপ্লিকেশন এনক্রিপশন কি জেনারেট হবে।</li>
             <li>ডাটাবেজ টেবিল স্কিমা মাইগ্রেশন এবং প্রাথমিক ডিফল্ট সেটিংস সিড হবে।</li>
             <li>আপনার দেওয়া ক্রেডেনশিয়ালস দিয়ে সুপার অ্যাডমিন অ্যাকাউন্ট সুরক্ষিতভাবে তৈরি হবে।</li>
+            <li>ওয়েব অ্যাপ্লিকেশন ফায়ারওয়াল (<span class="font-bold text-[#114575]">WAF</span>), ডিরেক্টরি প্রোবিং অটো-ব্লকিং (১০ বার লিমিট) ও ব্রুট-ফোর্স প্রটেকশন সক্রিয় হবে।</li>
+            <li>অ্যাডমিন প্যানেল ২-ফ্যাক্টর অথেন্টিকেশন (<span class="font-bold text-[#114575]">2FA Email OTP</span>) এবং VPN ডিটেকশন সুবিধা কনফিগার হবে।</li>
             <li>শেয়ার্ড/ক্লাউড হোস্টিংয়ে সিমলিংক জটিলতা মুক্ত <span class="font-bold text-[#114575]">Route-Based ফাইল স্টোরেজ সার্ভিসিং</span> সক্রিয় হবে।</li>
             <li>ইনস্টলেশন সফল হওয়ামাত্রই <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-sky-200 text-sky-900">storage/installed.lock</code> তৈরি হয়ে ইনস্টলারটি <span class="font-bold text-rose-600">স্থায়ীভাবে লক</span> হয়ে যাবে।</li>
         </ul>

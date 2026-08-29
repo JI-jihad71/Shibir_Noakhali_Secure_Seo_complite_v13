@@ -91,7 +91,33 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 4. Developer Info (Permanent profile)
+        // 4. Baseline Security & Firewall Configuration
+        $securityDefaults = [
+            'waf_enabled'              => '1',
+            'max_probing_attempts'     => '10',
+            'probing_decay_minutes'    => '60',
+            'max_login_attempts'       => '5',
+            'block_duration_hours'     => '24',
+            'vpn_detection_enabled'    => '0',
+            'two_factor_enabled'       => '0',
+            'sqli_xss_filter_enabled'  => '1',
+            'honeypot_enabled'         => '1',
+            'alert_email'              => 'superadmin@shibir.org.bd',
+        ];
+
+        foreach ($securityDefaults as $secKey => $secVal) {
+            \App\Models\SecuritySetting::updateOrCreate(['key' => $secKey], ['value' => $secVal]);
+        }
+
+        // Whitelist localhost addresses by default
+        foreach (['127.0.0.1', '::1'] as $safeIp) {
+            \App\Models\SecurityWhitelistedIp::firstOrCreate(
+                ['ip_address' => $safeIp],
+                ['label' => 'লোকালহোস্ট সিস্টেম']
+            );
+        }
+
+        // 5. Developer Info (Permanent profile)
         $this->call(DeveloperInfoSeeder::class);
 
         // 5. Baseline Homepage Sliders

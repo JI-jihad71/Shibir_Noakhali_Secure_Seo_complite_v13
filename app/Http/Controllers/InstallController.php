@@ -351,7 +351,7 @@ class InstallController extends Controller
             ]);
 
             // 7. Create / Update the configured Super Admin user
-            User::updateOrCreate(
+            $superAdmin = User::updateOrCreate(
                 ['email' => $adminConfig['email']],
                 [
                     'name'              => $adminConfig['name'],
@@ -361,7 +361,18 @@ class InstallController extends Controller
                 ]
             );
 
-            // 8. Ensure Storage Subdirectories Exist for Route-Based File Serving
+            // 8. Initialize Security & Firewall Settings with Admin Email & Whitelist
+            \App\Models\SecuritySetting::set('alert_email', $adminConfig['email']);
+            
+            $installerIp = $request->ip();
+            if ($installerIp && !in_array($installerIp, ['127.0.0.1', '::1'], true)) {
+                \App\Models\SecurityWhitelistedIp::firstOrCreate(
+                    ['ip_address' => $installerIp],
+                    ['label' => 'ইনস্টলেশনকালীন অ্যাডমিন আইপি', 'added_by' => $superAdmin->id]
+                );
+            }
+
+            // 9. Ensure Storage Subdirectories Exist for Route-Based File Serving
             $storageDirs = [
                 storage_path('app/public'),
                 storage_path('app/public/news'),
@@ -372,6 +383,7 @@ class InstallController extends Controller
                 storage_path('app/public/sliders'),
                 storage_path('app/public/events'),
                 storage_path('app/public/branches'),
+                storage_path('app/public/developer'),
             ];
 
             foreach ($storageDirs as $dir) {
